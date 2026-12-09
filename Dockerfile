@@ -2,7 +2,7 @@
 # scripts/container.ts (which runs scripts/start.ts) bundled to dist/start.mjs and copied in as scripts/start.mjs, migrates
 # the database, checks the role and then runs the standalone server.
 # Both stages name the same Node image by digest, so Dependabot moves them together (tests/unit/versions.test.ts).
-FROM node:26-slim@sha256:36793bcbb160a6a16cede1e62b93f84e26b78a972a8a4c0b879c1c12f22761ec AS build
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 ARG PNPM_VERSION=11.28.5
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /src
@@ -12,7 +12,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm build && pnpm build:start
 
-FROM node:26-slim@sha256:36793bcbb160a6a16cede1e62b93f84e26b78a972a8a4c0b879c1c12f22761ec
+FROM node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389
 WORKDIR /app
 # Root owns the files; the node user reads them and writes only Next.js's cache.
 COPY --from=build /src/.next/standalone ./
