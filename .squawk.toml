@@ -1,0 +1,22 @@
+pg_version = "18"
+assume_in_transaction = true
+excluded_paths = [
+  "src/server/db/migrations/0001_base.sql",
+  "src/server/db/migrations/0002_identity.sql",
+  "src/server/db/migrations/0003_business.sql",
+  "src/server/db/migrations/0004_rls.sql",
+  "src/server/db/migrations/0005_sessions.sql",
+  "src/server/db/migrations/0006_owner_setup.sql",
+  "src/server/db/migrations/0007_owner_recovery.sql",
+  "src/server/db/migrations/0008_template_epoch.sql",
+  "src/server/db/migrations/0009_create_sandbox.sql",
+  "src/server/db/migrations/0010_sandbox_end_reset.sql",
+  "src/server/db/migrations/0011_sandbox_sign_in_as.sql",
+  "src/server/db/migrations/0012_housekeeping.sql",
+  "src/server/db/migrations/0013_invitations.sql",
+  "src/server/db/migrations/0014_notifications.sql",
+  "src/server/db/migrations/0015_stripe_ingest.sql",
+  "src/server/db/migrations/0016_accept_invitation_preferences.sql",
+  "src/server/db/migrations/0017_sandbox_switch_step.sql",
+  "src/server/db/migrations/0018_sandbox_limit_before_lock.sql",
+]

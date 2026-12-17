@@ -1,0 +1,675 @@
+matrix app function fa.accept_invitation(p_token_hash text, p_name text, p_current_session_hash text, p_session_hash text, p_user_agent text, p_ip_hash text, p_locale text, p_theme text, p_shortcuts_enabled boolean) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.app_role() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.app_user() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.app_workspace() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.app_workspace_kind() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.auth_session(p_token_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.create_owner(p_user_id uuid, p_email text, p_name text, p_password_hash text, p_totp_secret_enc text, p_totp_step bigint, p_recovery_hashes text[], p_session_hash text, p_user_agent text, p_ip_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.create_sandbox(p_ip_hash text, p_session_hash text, p_user_agent text, p_locale text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.delete_expired_sandboxes() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.end_sandbox() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.find_invitation(p_token_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.owner_workspace_id() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.pseudonymise_customer(p_customer uuid, p_email text, p_name text, p_city text, p_country text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.purge_housekeeping() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.redeem_owner_recovery(p_code_hash text, p_user_id uuid, p_password_hash text, p_totp_secret_enc text, p_totp_step bigint, p_recovery_hashes text[], p_session_hash text, p_user_agent text, p_ip_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.reset_sandbox(p_ip_hash text, p_session_hash text, p_user_agent text, p_locale text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.sandbox_sign_in_as(p_target_user_id uuid, p_current_session_hash text, p_session_hash text, p_totp_step bigint, p_user_agent text, p_ip_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app function fa.template_workspace_id() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix app schema fa USAGE | 2026-12-17 | baseline: onboarding
+matrix app table fa.activity_log INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.activity_log SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.collections DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.collections INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.collections SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.collections UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.customers DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.customers INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.customers SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.customers UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.images DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.images INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.images SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.images UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.invitations DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.invitations INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.invitations SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.invitations UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.notification_reads DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.notification_reads INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.notification_reads SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.notification_reads UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.notifications INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.notifications SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.order_events INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.order_events SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.order_lines DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.order_lines INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.order_lines SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.order_lines UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.orders DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.orders INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.orders SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.orders UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.outbox_emails INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.outbox_emails SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.passkeys DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.passkeys INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.passkeys SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.passkeys UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.pending_media_deletions DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.pending_media_deletions INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.pending_media_deletions SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.product_variants DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.product_variants INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.product_variants SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.product_variants UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.products DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.products INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.products SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.products UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.rate_limits INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.rate_limits SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.rate_limits UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.recovery_codes DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.recovery_codes INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.recovery_codes SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.recovery_codes UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.sessions DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.sessions INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.sessions SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.sessions UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.store_settings DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.store_settings INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.store_settings SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.store_settings UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.stripe_events INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.stripe_events SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.used_challenges INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.used_challenges SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.users DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.users INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.users SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.users UPDATE | 2026-12-17 | baseline: onboarding
+matrix app table fa.workspace_counters DELETE | 2026-12-17 | baseline: onboarding
+matrix app table fa.workspace_counters INSERT | 2026-12-17 | baseline: onboarding
+matrix app table fa.workspace_counters SELECT | 2026-12-17 | baseline: onboarding
+matrix app table fa.workspace_counters UPDATE | 2026-12-17 | baseline: onboarding
+matrix postgres role schema_owner MEMBER | 2026-12-17 | baseline: onboarding
+matrix public schema public USAGE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.accept_invitation(p_token_hash text, p_name text, p_current_session_hash text, p_session_hash text, p_user_agent text, p_ip_hash text, p_locale text, p_theme text, p_shortcuts_enabled boolean) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.app_role() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.app_user() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.app_workspace() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.app_workspace_kind() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.auth_session(p_token_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.create_owner(p_user_id uuid, p_email text, p_name text, p_password_hash text, p_totp_secret_enc text, p_totp_step bigint, p_recovery_hashes text[], p_session_hash text, p_user_agent text, p_ip_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.create_sandbox(p_ip_hash text, p_session_hash text, p_user_agent text, p_locale text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.delete_expired_sandboxes() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.end_sandbox() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.find_invitation(p_token_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.issue_owner_recovery(p_code_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.owner_workspace_id() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.pseudonymise_customer(p_customer uuid, p_email text, p_name text, p_city text, p_country text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.purge_housekeeping() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.queue_workspace_media(p_workspace uuid) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.redeem_owner_recovery(p_code_hash text, p_user_id uuid, p_password_hash text, p_totp_secret_enc text, p_totp_step bigint, p_recovery_hashes text[], p_session_hash text, p_user_agent text, p_ip_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.reset_sandbox(p_ip_hash text, p_session_hash text, p_user_agent text, p_locale text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.sandbox_sign_in_as(p_target_user_id uuid, p_current_session_hash text, p_session_hash text, p_totp_step bigint, p_user_agent text, p_ip_hash text) EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.template_workspace_id() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.users_guard() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner function fa.users_revoke_sessions() EXECUTE | 2026-12-17 | baseline: onboarding
+matrix schema_owner schema fa CREATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner schema fa USAGE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.activity_log DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.activity_log INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.activity_log MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.activity_log REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.activity_log SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.activity_log TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.activity_log TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.activity_log UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.collections DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.collections INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.collections MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.collections REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.collections SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.collections TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.collections TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.collections UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.customers DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.customers INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.customers MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.customers REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.customers SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.customers TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.customers TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.customers UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.images DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.images INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.images MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.images REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.images SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.images TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.images TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.images UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.invitations DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.invitations INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.invitations MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.invitations REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.invitations SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.invitations TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.invitations TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.invitations UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notification_reads DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notification_reads INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notification_reads MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notification_reads REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notification_reads SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notification_reads TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notification_reads TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notification_reads UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notifications DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notifications INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notifications MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notifications REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notifications SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notifications TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notifications TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.notifications UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_events DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_events INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_events MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_events REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_events SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_events TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_events TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_events UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_lines DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_lines INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_lines MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_lines REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_lines SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_lines TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_lines TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.order_lines UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.orders DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.orders INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.orders MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.orders REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.orders SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.orders TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.orders TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.orders UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.outbox_emails DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.outbox_emails INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.outbox_emails MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.outbox_emails REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.outbox_emails SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.outbox_emails TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.outbox_emails TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.outbox_emails UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.owner_recovery_codes DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.owner_recovery_codes INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.owner_recovery_codes MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.owner_recovery_codes REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.owner_recovery_codes SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.owner_recovery_codes TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.owner_recovery_codes TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.owner_recovery_codes UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.passkeys DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.passkeys INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.passkeys MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.passkeys REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.passkeys SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.passkeys TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.passkeys TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.passkeys UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.pending_media_deletions DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.pending_media_deletions INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.pending_media_deletions MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.pending_media_deletions REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.pending_media_deletions SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.pending_media_deletions TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.pending_media_deletions TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.pending_media_deletions UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.product_variants DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.product_variants INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.product_variants MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.product_variants REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.product_variants SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.product_variants TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.product_variants TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.product_variants UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.products DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.products INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.products MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.products REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.products SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.products TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.products TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.products UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.rate_limits DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.rate_limits INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.rate_limits MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.rate_limits REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.rate_limits SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.rate_limits TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.rate_limits TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.rate_limits UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.recovery_codes DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.recovery_codes INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.recovery_codes MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.recovery_codes REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.recovery_codes SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.recovery_codes TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.recovery_codes TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.recovery_codes UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.schema_migrations DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.schema_migrations INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.schema_migrations MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.schema_migrations REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.schema_migrations SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.schema_migrations TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.schema_migrations TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.schema_migrations UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.sessions DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.sessions INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.sessions MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.sessions REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.sessions SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.sessions TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.sessions TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.sessions UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.store_settings DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.store_settings INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.store_settings MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.store_settings REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.store_settings SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.store_settings TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.store_settings TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.store_settings UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.stripe_events DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.stripe_events INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.stripe_events MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.stripe_events REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.stripe_events SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.stripe_events TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.stripe_events TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.stripe_events UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.used_challenges DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.used_challenges INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.used_challenges MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.used_challenges REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.used_challenges SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.used_challenges TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.used_challenges TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.used_challenges UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.users DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.users INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.users MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.users REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.users SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.users TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.users TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.users UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspace_counters DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspace_counters INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspace_counters MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspace_counters REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspace_counters SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspace_counters TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspace_counters TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspace_counters UPDATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspaces DELETE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspaces INSERT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspaces MAINTAIN | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspaces REFERENCES | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspaces SELECT | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspaces TRIGGER | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspaces TRUNCATE | 2026-12-17 | baseline: onboarding
+matrix schema_owner table fa.workspaces UPDATE | 2026-12-17 | baseline: onboarding
+definer fa.accept_invitation(p_token_hash text, p_name text, p_current_session_hash text, p_session_hash text, p_user_agent text, p_ip_hash text, p_locale text, p_theme text, p_shortcuts_enabled boolean) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.app_workspace_kind() owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.auth_session(p_token_hash text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.create_owner(p_user_id uuid, p_email text, p_name text, p_password_hash text, p_totp_secret_enc text, p_totp_step bigint, p_recovery_hashes text[], p_session_hash text, p_user_agent text, p_ip_hash text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.create_sandbox(p_ip_hash text, p_session_hash text, p_user_agent text, p_locale text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.delete_expired_sandboxes() owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.end_sandbox() owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.find_invitation(p_token_hash text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.issue_owner_recovery(p_code_hash text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.owner_workspace_id() owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.pseudonymise_customer(p_customer uuid, p_email text, p_name text, p_city text, p_country text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.purge_housekeeping() owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.queue_workspace_media(p_workspace uuid) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.redeem_owner_recovery(p_code_hash text, p_user_id uuid, p_password_hash text, p_totp_secret_enc text, p_totp_step bigint, p_recovery_hashes text[], p_session_hash text, p_user_agent text, p_ip_hash text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.reset_sandbox(p_ip_hash text, p_session_hash text, p_user_agent text, p_locale text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.sandbox_sign_in_as(p_target_user_id uuid, p_current_session_hash text, p_session_hash text, p_totp_step bigint, p_user_agent text, p_ip_hash text) owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.template_workspace_id() owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+definer fa.users_revoke_sessions() owner schema_owner search_path pg_catalog, pg_temp | 2026-12-17 | baseline: onboarding
+fk_without_index fa.activity_log activity_log_workspace_id_actor_user_id_fkey | 2026-12-17 | baseline: onboarding
+fk_without_index fa.invitations invitations_workspace_id_invited_by_fkey | 2026-12-17 | baseline: onboarding
+fk_without_index fa.notification_reads notification_reads_workspace_id_user_id_fkey | 2026-12-17 | baseline: onboarding
+fk_without_index fa.notifications notifications_workspace_id_user_id_fkey | 2026-12-17 | baseline: onboarding
+fk_without_index fa.order_events order_events_workspace_id_actor_user_id_fkey | 2026-12-17 | baseline: onboarding
+fk_without_index fa.passkeys passkeys_workspace_id_user_id_fkey | 2026-12-17 | baseline: onboarding
+fk_without_index fa.products products_workspace_id_collection_id_fkey | 2026-12-17 | baseline: onboarding
+fk_without_index fa.products products_workspace_id_image_id_fkey | 2026-12-17 | baseline: onboarding
+missing_comment function fa.accept_invitation(p_token_hash text, p_name text, p_current_session_hash text, p_session_hash text, p_user_agent text, p_ip_hash text, p_locale text, p_theme text, p_shortcuts_enabled boolean) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.app_role() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.app_user() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.app_workspace() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.app_workspace_kind() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.auth_session(p_token_hash text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.create_owner(p_user_id uuid, p_email text, p_name text, p_password_hash text, p_totp_secret_enc text, p_totp_step bigint, p_recovery_hashes text[], p_session_hash text, p_user_agent text, p_ip_hash text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.create_sandbox(p_ip_hash text, p_session_hash text, p_user_agent text, p_locale text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.delete_expired_sandboxes() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.end_sandbox() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.find_invitation(p_token_hash text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.issue_owner_recovery(p_code_hash text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.owner_workspace_id() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.pseudonymise_customer(p_customer uuid, p_email text, p_name text, p_city text, p_country text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.purge_housekeeping() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.queue_workspace_media(p_workspace uuid) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.redeem_owner_recovery(p_code_hash text, p_user_id uuid, p_password_hash text, p_totp_secret_enc text, p_totp_step bigint, p_recovery_hashes text[], p_session_hash text, p_user_agent text, p_ip_hash text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.reset_sandbox(p_ip_hash text, p_session_hash text, p_user_agent text, p_locale text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.sandbox_sign_in_as(p_target_user_id uuid, p_current_session_hash text, p_session_hash text, p_totp_step bigint, p_user_agent text, p_ip_hash text) | 2026-12-17 | baseline: onboarding
+missing_comment function fa.template_workspace_id() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.users_guard() | 2026-12-17 | baseline: onboarding
+missing_comment function fa.users_revoke_sessions() | 2026-12-17 | baseline: onboarding
+missing_comment table fa.activity_log | 2026-12-17 | baseline: onboarding
+missing_comment table fa.collections | 2026-12-17 | baseline: onboarding
+missing_comment table fa.customers | 2026-12-17 | baseline: onboarding
+missing_comment table fa.images | 2026-12-17 | baseline: onboarding
+missing_comment table fa.invitations | 2026-12-17 | baseline: onboarding
+missing_comment table fa.notification_reads | 2026-12-17 | baseline: onboarding
+missing_comment table fa.notifications | 2026-12-17 | baseline: onboarding
+missing_comment table fa.order_events | 2026-12-17 | baseline: onboarding
+missing_comment table fa.order_lines | 2026-12-17 | baseline: onboarding
+missing_comment table fa.orders | 2026-12-17 | baseline: onboarding
+missing_comment table fa.outbox_emails | 2026-12-17 | baseline: onboarding
+missing_comment table fa.owner_recovery_codes | 2026-12-17 | baseline: onboarding
+missing_comment table fa.passkeys | 2026-12-17 | baseline: onboarding
+missing_comment table fa.pending_media_deletions | 2026-12-17 | baseline: onboarding
+missing_comment table fa.product_variants | 2026-12-17 | baseline: onboarding
+missing_comment table fa.products | 2026-12-17 | baseline: onboarding
+missing_comment table fa.rate_limits | 2026-12-17 | baseline: onboarding
+missing_comment table fa.recovery_codes | 2026-12-17 | baseline: onboarding
+missing_comment table fa.schema_migrations | 2026-12-17 | baseline: onboarding
+missing_comment table fa.sessions | 2026-12-17 | baseline: onboarding
+missing_comment table fa.store_settings | 2026-12-17 | baseline: onboarding
+missing_comment table fa.stripe_events | 2026-12-17 | baseline: onboarding
+missing_comment table fa.used_challenges | 2026-12-17 | baseline: onboarding
+missing_comment table fa.users | 2026-12-17 | baseline: onboarding
+missing_comment table fa.workspace_counters | 2026-12-17 | baseline: onboarding
+missing_comment table fa.workspaces | 2026-12-17 | baseline: onboarding
+naming column fa.activity_log.at instant without _at | 2026-12-17 | baseline: onboarding
+naming column fa.order_events.at instant without _at | 2026-12-17 | baseline: onboarding
+naming column fa.order_lines.unmatched boolean without is_ or has_ | 2026-12-17 | baseline: onboarding
+naming column fa.rate_limits.window_start instant without _at | 2026-12-17 | baseline: onboarding
+naming column fa.sessions.second_factor_verified boolean without is_ or has_ | 2026-12-17 | baseline: onboarding
+naming column fa.users.shortcuts_enabled boolean without is_ or has_ | 2026-12-17 | baseline: onboarding
+naming column fa.workspaces.template_epoch instant without _at | 2026-12-17 | baseline: onboarding
+naming constraint fa.activity_log_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.collections_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.customers_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.images_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.invitations_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.notification_reads_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.notifications_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.order_events_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.order_events_shape not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.order_lines_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.orders_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.orders_total not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.outbox_emails_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.owner_recovery_codes_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.passkeys_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.pending_media_deletions_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.product_variants_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.products_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.rate_limits_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.recovery_codes_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.schema_migrations_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.sessions_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.store_settings_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.stripe_events_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.used_challenges_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.users_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.workspace_counters_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.workspaces_pkey not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.workspaces_sandbox_expiry not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming constraint fa.workspaces_template_epoch not <table>_<columns>_<pkey|fkey|key|check> | 2026-12-17 | baseline: onboarding
+naming index fa.activity_log_at_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.invitations_token not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.notifications_created_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.order_events_order_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.order_lines_order_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.order_lines_variant_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.orders_customer_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.orders_placed_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.orders_status_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.passkeys_credential not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.rate_limits_window_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.sessions_expiry_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.sessions_id not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.sessions_user_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.users_one_owner not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.workspaces_creator_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.workspaces_sandbox_activity_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming index fa.workspaces_sandbox_expiry_idx not <table>_<columns>_idx | 2026-12-17 | baseline: onboarding
+naming policy fa.activity_log.activity_log_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.activity_log.activity_log_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.collections.collections_delete not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.collections.collections_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.collections.collections_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.collections.collections_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.customers.customers_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.customers.customers_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.customers.customers_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.images.images_delete not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.images.images_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.images.images_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.images.images_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.invitations.invitations_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.invitations.invitations_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.invitations.invitations_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.notification_reads.notification_reads_delete not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.notification_reads.notification_reads_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.notification_reads.notification_reads_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.notifications.notifications_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.notifications.notifications_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.order_events.order_events_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.order_events.order_events_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.order_lines.order_lines_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.order_lines.order_lines_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.order_lines.order_lines_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.orders.orders_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.orders.orders_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.orders.orders_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.outbox_emails.outbox_emails_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.outbox_emails.outbox_emails_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.passkeys.passkeys_delete not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.passkeys.passkeys_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.passkeys.passkeys_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.passkeys.passkeys_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.product_variants.product_variants_delete not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.product_variants.product_variants_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.product_variants.product_variants_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.product_variants.product_variants_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.products.products_delete not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.products.products_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.products.products_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.products.products_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.recovery_codes.recovery_codes_delete not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.recovery_codes.recovery_codes_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.recovery_codes.recovery_codes_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.recovery_codes.recovery_codes_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.sessions.sessions_delete not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.sessions.sessions_insert not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.sessions.sessions_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.sessions.sessions_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.store_settings.store_settings_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.store_settings.store_settings_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.users.users_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.users.users_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.workspace_counters.workspace_counters_select not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming policy fa.workspace_counters.workspace_counters_update not <table>_<role>_<operation> | 2026-12-17 | baseline: onboarding
+naming trigger fa.users.users_guard not <table>_<nn>_<purpose>_trg | 2026-12-17 | baseline: onboarding
+naming trigger fa.users.users_revoke_sessions not <table>_<nn>_<purpose>_trg | 2026-12-17 | baseline: onboarding
+grant schema public USAGE to public | 2026-12-17 | baseline: onboarding
+not_checked public_grants no anonymous role named in sql/roles.txt | 2026-12-17 | baseline: onboarding
+rls_off fa.pending_media_deletions app off | 2026-12-17 | baseline: onboarding
+rls_off fa.rate_limits app off | 2026-12-17 | baseline: onboarding
+rls_off fa.stripe_events app off | 2026-12-17 | baseline: onboarding
+rls_off fa.used_challenges app off | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.activity_log_action_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.activity_log_entity_id_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.activity_log_entity_type_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.collections_description_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.collections_name_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.collections_slug_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.customers_city_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.customers_country_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.customers_email_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.customers_name_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.customers_notes_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.images_bytes_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.images_height_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.images_source_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.images_storage_path_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.images_width_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.invitations_email_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.invitations_role_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.invitations_token_hash_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.notifications_kind_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.order_events_kind_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.order_events_note_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.order_events_shape | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.order_lines_name_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.order_lines_qty_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.order_lines_unit_cents_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_delivery_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_external_ref_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_number_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_shipping_cents_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_source_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_status_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_subtotal_cents_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_total | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.orders_total_cents_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.outbox_emails_template_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.outbox_emails_to_address_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.owner_recovery_codes_code_hash_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.passkeys_counter_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.passkeys_credential_id_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.passkeys_name_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.pending_media_deletions_attempts_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.product_variants_low_stock_threshold_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.product_variants_palette_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.product_variants_price_override_cents_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.product_variants_size_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.product_variants_sku_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.product_variants_stock_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.products_base_price_cents_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.products_description_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.products_name_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.products_slug_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.products_status_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.rate_limits_count_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.recovery_codes_code_hash_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.sessions_id_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.sessions_user_agent_summary_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.store_settings_low_stock_default_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.store_settings_store_name_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.store_settings_support_email_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.store_settings_timezone_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.used_challenges_challenge_hash_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.users_email_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.users_locale_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.users_name_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.users_theme_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.workspace_counters_next_order_number_check | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.workspaces_sandbox_expiry | 2026-12-17 | baseline: onboarding
+without_test check constraint fa.workspaces_template_epoch | 2026-12-17 | baseline: onboarding
+without_test function fa.accept_invitation | 2026-12-17 | baseline: onboarding
+without_test function fa.app_role | 2026-12-17 | baseline: onboarding
+without_test function fa.app_user | 2026-12-17 | baseline: onboarding
+without_test function fa.app_workspace | 2026-12-17 | baseline: onboarding
+without_test function fa.app_workspace_kind | 2026-12-17 | baseline: onboarding
+without_test function fa.auth_session | 2026-12-17 | baseline: onboarding
+without_test function fa.create_owner | 2026-12-17 | baseline: onboarding
+without_test function fa.create_sandbox | 2026-12-17 | baseline: onboarding
+without_test function fa.delete_expired_sandboxes | 2026-12-17 | baseline: onboarding
+without_test function fa.end_sandbox | 2026-12-17 | baseline: onboarding
+without_test function fa.find_invitation | 2026-12-17 | baseline: onboarding
+without_test function fa.issue_owner_recovery | 2026-12-17 | baseline: onboarding
+without_test function fa.owner_workspace_id | 2026-12-17 | baseline: onboarding
+without_test function fa.pseudonymise_customer | 2026-12-17 | baseline: onboarding
+without_test function fa.purge_housekeeping | 2026-12-17 | baseline: onboarding
+without_test function fa.queue_workspace_media | 2026-12-17 | baseline: onboarding
+without_test function fa.redeem_owner_recovery | 2026-12-17 | baseline: onboarding
+without_test function fa.reset_sandbox | 2026-12-17 | baseline: onboarding
+without_test function fa.sandbox_sign_in_as | 2026-12-17 | baseline: onboarding
+without_test function fa.template_workspace_id | 2026-12-17 | baseline: onboarding
+without_test function fa.users_guard | 2026-12-17 | baseline: onboarding
+without_test function fa.users_revoke_sessions | 2026-12-17 | baseline: onboarding
+without_test policy fa.activity_log_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.activity_log_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.collections_delete | 2026-12-17 | baseline: onboarding
+without_test policy fa.collections_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.collections_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.collections_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.customers_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.customers_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.customers_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.images_delete | 2026-12-17 | baseline: onboarding
+without_test policy fa.images_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.images_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.images_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.invitations_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.invitations_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.invitations_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.notification_reads_delete | 2026-12-17 | baseline: onboarding
+without_test policy fa.notification_reads_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.notification_reads_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.notifications_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.notifications_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.order_events_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.order_events_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.order_lines_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.order_lines_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.order_lines_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.orders_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.orders_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.orders_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.outbox_emails_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.outbox_emails_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.passkeys_delete | 2026-12-17 | baseline: onboarding
+without_test policy fa.passkeys_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.passkeys_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.passkeys_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.product_variants_delete | 2026-12-17 | baseline: onboarding
+without_test policy fa.product_variants_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.product_variants_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.product_variants_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.products_delete | 2026-12-17 | baseline: onboarding
+without_test policy fa.products_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.products_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.products_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.recovery_codes_delete | 2026-12-17 | baseline: onboarding
+without_test policy fa.recovery_codes_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.recovery_codes_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.recovery_codes_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.sessions_delete | 2026-12-17 | baseline: onboarding
+without_test policy fa.sessions_insert | 2026-12-17 | baseline: onboarding
+without_test policy fa.sessions_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.sessions_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.store_settings_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.store_settings_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.users_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.users_update | 2026-12-17 | baseline: onboarding
+without_test policy fa.workspace_counters_select | 2026-12-17 | baseline: onboarding
+without_test policy fa.workspace_counters_update | 2026-12-17 | baseline: onboarding
+without_test trigger fa.users_guard | 2026-12-17 | baseline: onboarding
+without_test trigger fa.users_revoke_sessions | 2026-12-17 | baseline: onboarding
