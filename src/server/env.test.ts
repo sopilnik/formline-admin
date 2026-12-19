@@ -11,9 +11,18 @@ const base = {
 }
 const production = { ...base, NODE_ENV: 'production', ORIGIN_AUTH_SECRET: 'x'.repeat(64), SITE_URL: 'https://formline-admin.sopilnik.dev' }
 
+const read = (file: string) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')
+
+/** Every database password a settings file of this repository publishes: in an address, a setting or the pooler's list. */
+function publishedPasswords(): string[] {
+  const files = ['.env.example', 'docker-compose.yml', '.github/workflows/ci.yml', 'tests/db/userlist.txt', 'tests/int/env.ts', 'tests/e2e/constants.ts']
+  const forms = [/postgres:\/\/\w+:([^@$\s]+)@/g, /PASSWORD(?:: | = ')([\w-]+)/g, /^"\w+" "([^"]+)"$/gm]
+
+  return files.flatMap(file => forms.flatMap(form => [...read(file).matchAll(form)].map(match => match[1]!)))
+}
+
 /** Every key, secret or token a settings file of this repository publishes, under the setting it would be given as. */
 function publishedSecrets(): { setting: string; value: string }[] {
-  const read = (file: string) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8')
   const lines = [
     ...read('.env.example').matchAll(/^([A-Z_]+)=(\S+)$/gm),
     ...['tests/e2e/constants.ts', 'tests/int/env.ts'].flatMap(file => [...read(file).matchAll(/^\s*(?:export const )?([A-Z0-9_]+)(?::| =) '([^']+)'/gm)]),
@@ -117,6 +126,48 @@ describe('readEnv', () => {
       for (const { setting, value } of published) {
         expect(() => readEnv({ ...container, [setting]: value }), setting).toThrow(/a placeholder this repository publishes/)
       }
+    })
+
+    it('refuses every database password this repository publishes', () => {
+      const published = publishedPasswords()
+
+      expect(published.length).toBeGreaterThanOrEqual(11)
+
+      for (const password of new Set(published)) {
+        for (const setting of ['DATABASE_URL', 'DATABASE_URL_MIGRATOR']) {
+          const address = `postgres://app:${password}@db.example/neondb`
+          const name = `${setting} with ${password}`
+
+          expect(() => readEnv({ ...container, [setting]: address }), name).toThrow(/a password this repository publishes/)
+          // The local stack and the end-to-end tests, which run the production build, keep using them.
+          expect(readEnv({ ...base, [setting]: address }), name).toHaveProperty(setting, address)
+          expect(readEnv({ ...production, [setting]: address }), name).toHaveProperty(setting, address)
+        }
+      }
+    })
+
+    it('reads the database password as the driver does', () => {
+      const refused = [
+        'postgres://app:app%2Dlocal%2Dpassword@db.example/neondb',
+        'postgres://app@db.example/neondb?password=postgres',
+        'postgres://app:app-password-0123456789@db.example/neondb',
+      ]
+
+      for (const address of refused) {
+        expect(() => readEnv({ ...container, DATABASE_URL: address }), address).toThrow(/a password this repository publishes/)
+      }
+
+      const accepted = [
+        `postgres://app:${'r7'.repeat(16)}@db.example/neondb`,
+        `postgres://app:${'r7'.repeat(16)}%@db.example/neondb`,
+        `postgres://app:postgres@db.example/neondb?password=${'r7'.repeat(16)}`,
+      ]
+
+      for (const address of accepted) {
+        expect(readEnv({ ...container, DATABASE_URL: address, DATABASE_URL_MIGRATOR: address }).DATABASE_URL_MIGRATOR, address).toBe(address)
+      }
+
+      expect(() => readEnv({ ...container, DATABASE_URL_MIGRATOR: 'not an address' })).toThrow(/DATABASE_URL_MIGRATOR/)
     })
 
     it('knows the maintenance flag and nothing else', () => {

@@ -81,7 +81,8 @@ src/server/ → db/
 - A stored file is addressed only by a path matching `MEDIA_PATH` (`src/server/media/storage.ts`); both storage
   implementations check it before every read, write and delete.
 - In the container a key or token named in `SECRET_SETTINGS` (`src/server/env.ts`) is refused when it carries one of the
-  placeholders this repository publishes.
+  placeholders this repository publishes, and a database address is refused when its password is one this repository
+  publishes.
 - The template's generated data follows deterministically from `TEMPLATE_VERSION` (`db/seed/`); its timestamps are
   relative to `TEMPLATE_EPOCH` and shifted when a sandbox is created.
 
