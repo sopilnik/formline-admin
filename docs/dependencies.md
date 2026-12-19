@@ -35,7 +35,7 @@ the date of its last check.
 | --- | --- | --- | --- |
 | @axe-core/playwright | 4.14.1 | Accessibility checks inside the end-to-end specs (`tests/e2e/a11y.ts`) | 2026-12-17 |
 | @playwright/test | 1.66.0 | End-to-end specs in `tests/e2e`, run against the production build | 2026-12-19 |
-| @stylistic/eslint-plugin | 5.10.0 | Blank-line and block-padding rules (decision 0001) | 2026-12-17 |
+| @stylistic/eslint-plugin | 6.1.0 | Blank-line and block-padding rules (decision 0001) | 2026-12-19 |
 | @tailwindcss/postcss | 4.3.5 | Tailwind's PostCSS plugin (`postcss.config.mjs`) | 2026-12-17 |
 | @types/node | 26.6.12 | Node types for the scripts and the tests | 2026-12-19 |
 | @types/pg | 8.23.1 | Types of the `pg` driver | 2026-12-17 |
