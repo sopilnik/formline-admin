@@ -187,7 +187,7 @@ describe('runStart', () => {
     const refused = harness([new Error('database unreachable after 5 attempts', { cause: password })])
 
     expect(await runStart(refused.deps)).toBe(1)
-    expect(refused.events.at(-1)).toEqual({ event: 'start.refused', message: 'database unreachable after 5 attempts', cause: 'password authentication failed for user "owner"' })
+    expect(refused.events.at(-1)).toEqual({ event: 'start.refused', message: 'database unreachable after 5 attempts', cause: 'password authentication failed for user "owner"', code: '28P01' })
 
     const away = harness([unreachable()])
     const running = runStart(away.deps)
@@ -206,17 +206,43 @@ describe('runStart', () => {
     expect(role.events.at(-1)).toEqual({ event: 'start.refused', message: 'over-privileged' })
   })
 
-  it('names the DETAIL Postgres gives with a refusal', async () => {
-    const denied = Object.assign(new pg.DatabaseError('permission denied for schema fa', 1, 'error'), { code: '42501', detail: 'Only roles with the CREATE privilege may create objects.' })
-    const refused = harness([new Error('migration 0016 failed', { cause: denied })])
+  it('names the objects behind a database refusal and none of the values of a row', async () => {
+    const duplicate = Object.assign(new pg.DatabaseError('duplicate key value violates unique constraint "users_email_key"', 1, 'error'), {
+      code: '23505', detail: 'Key (email)=(ada@example.com) already exists.', schema: 'fa', table: 'users', constraint: 'users_email_key',
+    })
+    const refused = harness([new Error('migration 0016 failed', { cause: duplicate })])
 
     expect(await runStart(refused.deps)).toBe(1)
     expect(refused.events.at(-1)).toEqual({
       event: 'start.refused',
       message: 'migration 0016 failed',
-      cause: 'permission denied for schema fa',
-      detail: 'Only roles with the CREATE privilege may create objects.',
+      cause: 'duplicate key value violates unique constraint "users_email_key"',
+      code: '23505',
+      schema: 'fa',
+      table: 'users',
+      constraint: 'users_email_key',
     })
+
+    const missing = Object.assign(new pg.DatabaseError('null value in column "name" violates not-null constraint', 1, 'error'), {
+      code: '23502', detail: 'Failing row contains (7, null, ada@example.com).', hint: 'ada@example.com', where: 'row ada@example.com', column: 'name', dataType: 'title',
+    })
+    const bare = harness([missing])
+
+    expect(await runStart(bare.deps)).toBe(1)
+    expect(bare.events.at(-1)).toEqual({ event: 'start.refused', message: missing.message, code: '23502', column: 'name', dataType: 'title' })
+  })
+
+  it('leaves out the text of a data error, which quotes the value', async () => {
+    const invalid = Object.assign(new pg.DatabaseError('invalid input syntax for type uuid: "ada@example.com"', 1, 'error'), { code: '22P02' })
+    const own = harness([invalid])
+
+    expect(await runStart(own.deps)).toBe(1)
+    expect(own.events.at(-1)).toEqual({ event: 'start.refused', message: 'Postgres data error, text left out', code: '22P02' })
+
+    const behind = harness([new Error('migration 0016 failed', { cause: invalid })])
+
+    expect(await runStart(behind.deps)).toBe(1)
+    expect(behind.events.at(-1)).toEqual({ event: 'start.refused', message: 'migration 0016 failed', cause: 'Postgres data error, text left out', code: '22P02' })
   })
 
   it('spells out a connection refused at every address of the host', async () => {

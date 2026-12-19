@@ -12,10 +12,36 @@ const SECRET_SETTINGS = [
   'ORIGIN_AUTH_SECRET', 'IP_HASH_KEY', 'COOKIE_SIGNING_KEY', 'TOTP_ENCRYPTION_KEYS', 'OWNER_SETUP_TOKEN',
   'BUNNY_STORAGE_KEY', 'STRIPE_WEBHOOK_SECRET', 'STRIPE_RESTRICTED_KEY', 'PSEUDONYM_KEY',
 ] as const
+// The passwords of the local database (docker-compose.yml, .env.example and the test settings).
+const PUBLISHED_PASSWORDS = new Set(['app-local-password', 'postgres'])
+const DATABASE_SETTINGS = ['DATABASE_URL', 'DATABASE_URL_MIGRATOR'] as const
+
+function decoded(text: string): string {
+  try {
+    return decodeURIComponent(text)
+  } catch {
+    // A lone "%" is not an escape; the driver takes it literally.
+    return text
+  }
+}
+
+/** Whether the address connects with a password this repository publishes; a `password` parameter wins, as in pg. */
+function hasPublishedPassword(address: string | undefined): boolean {
+  if (!address || !URL.canParse(address)) {
+    return false
+  }
+
+  const url = new URL(address)
+  const password = url.searchParams.getAll('password').at(-1) || decoded(url.password)
+
+  return PUBLISHED_PASSWORDS.has(password) || PLACEHOLDER.test(password)
+}
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   DATABASE_URL: z.url(),
+  /** The schema owner's address: the container start migrates with it and keeps it from the server. */
+  DATABASE_URL_MIGRATOR: z.url().optional(),
   ORIGIN_AUTH_SECRET: z.string().min(32).optional(),
   ORIGIN_AUTH_DISABLED: z.enum(['0', '1']).optional(),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
@@ -79,6 +105,11 @@ const schema = z.object({
     for (const key of SECRET_SETTINGS) {
       if (PLACEHOLDER.test(env[key] ?? '')) {
         ctx.addIssue({ code: 'custom', path: [key], message: 'a placeholder this repository publishes' })
+      }
+    }
+    for (const key of DATABASE_SETTINGS) {
+      if (hasPublishedPassword(env[key])) {
+        ctx.addIssue({ code: 'custom', path: [key], message: 'a password this repository publishes' })
       }
     }
   }

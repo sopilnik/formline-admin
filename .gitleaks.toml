@@ -1,0 +1,27 @@
+title = "formline-admin"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "generic-api-key"
+
+# Next.js makes these keys anew in every build; they reach no browser and open nothing outside that build.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''(^|/)\.next/''']
+regexTarget = "match"
+regexes = [
+  '''preview(ModeSigning|ModeEncryption)Key"''',
+  '''encryption\.?[kK]ey"''',
+]
+
+# PEM labels and an ASN.1 field name inside the bundled WebAuthn library.
+[[rules.allowlists]]
+condition = "AND"
+paths = ['''(^|/)\.next/''']
+regexTarget = "match"
+regexes = [
+  '''KEY",\w+\.PrivateKeyTag="''',
+  '''RecipientEncryptedKeys = ''',
+]
