@@ -1,2 +1,3 @@
 sql/catalog-baseline.txt task-size=exclude
 sql/postgres/*.sql task-size=exclude
+pnpm-lock.yaml task-size=exclude
